@@ -4,7 +4,7 @@ const path = require('path');
 const mongoose = require('mongoose');
 const nodemailer = require('nodemailer');
 const data = require('../data/portfolioData');
-const { getDbStatus } = require('../config/db');
+const { getDbStatus, getLastDbError } = require('../config/db');
 const PortfolioContact = require('../models/Contact');
 const PortfolioProject = require('../models/Project');
 const PortfolioSkillGroup = require('../models/SkillGroup');
@@ -31,7 +31,9 @@ async function loadPortfolioCollections() {
 
   try {
     const [profileDoc, projects, skillGroups, experiences, galleryItems] = await Promise.all([
-      PortfolioProfileConfig.findOne({ key: 'main' }).lean(),
+      PortfolioProfileConfig.findOne({ key: 'main' })
+        .select('-resumes.fullstack.fileData -resumes.app.fileData')
+        .lean(),
       PortfolioProject.find().sort({ order: 1, createdAt: -1 }).lean(),
       PortfolioSkillGroup.find().sort({ order: 1, createdAt: -1 }).lean(),
       PortfolioExperience.find().sort({ order: 1, createdAt: -1 }).lean(),
@@ -198,18 +200,43 @@ router.get('/resume/download/:type', async (req, res) => {
   if (!type) return res.redirect('/resume');
 
   const all = await loadPortfolioCollections();
-  const entry = all.resumes && all.resumes[type];
-  if (!entry || !entry.filePath) {
+  let entry = all.resumes && all.resumes[type];
+
+  if (getDbStatus()) {
+    const profileDoc = await PortfolioProfileConfig.findOne({ key: 'main' }).lean();
+    if (profileDoc && profileDoc.resumes && profileDoc.resumes[type]) {
+      entry = profileDoc.resumes[type];
+    }
+  }
+
+  if (!entry) {
     return res.redirect('/resume');
   }
 
-  const absPath = path.join(__dirname, '..', 'public', entry.filePath.replace(/^\/+/, ''));
-  if (!fs.existsSync(absPath)) {
-    return res.redirect('/resume');
+  const downloadName = (entry.fileName || `Deepak-Kumar-${type}-Resume.pdf`).replace(/"/g, '');
+
+  // Priority 1: Serve directly from MongoDB base64 buffer (works identically on Vercel & localhost)
+  if (entry.fileData) {
+    const buffer = Buffer.from(entry.fileData, 'base64');
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${downloadName}"`);
+    return res.send(buffer);
   }
 
-  const downloadName = entry.fileName || `Deepak-Kumar-${type}-Resume.pdf`;
-  return res.download(absPath, downloadName);
+  // Priority 2: External cloud URL
+  if (entry.fileUrl && /^https?:\/\//i.test(entry.fileUrl)) {
+    return res.redirect(entry.fileUrl);
+  }
+
+  // Priority 3: Local public/uploads fallback
+  if (entry.filePath) {
+    const absPath = path.join(__dirname, '..', 'public', entry.filePath.replace(/^\/+/, ''));
+    if (fs.existsSync(absPath)) {
+      return res.download(absPath, downloadName);
+    }
+  }
+
+  return res.redirect('/resume');
 });
 
 // API: Database & Server Health Check
@@ -230,6 +257,8 @@ router.get('/api/health', async (req, res) => {
   res.json({
     ok: true,
     dbConnected: connected,
+    hasMongoUri: Boolean(process.env.MONGO_URI),
+    dbError: connected ? null : getLastDbError(),
     dbName: connected ? mongoose.connection.name : null,
     counts,
   });

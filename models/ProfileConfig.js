@@ -46,11 +46,15 @@ const profileConfigSchema = new mongoose.Schema(
       fullstack: {
         fileName: { type: String, default: '' },
         filePath: { type: String, default: '' },
+        fileUrl: { type: String, default: '' },
+        fileData: { type: String, default: '' },
         updatedAt: { type: Date, default: null },
       },
       app: {
         fileName: { type: String, default: '' },
         filePath: { type: String, default: '' },
+        fileUrl: { type: String, default: '' },
+        fileData: { type: String, default: '' },
         updatedAt: { type: Date, default: null },
       },
     },

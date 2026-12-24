@@ -1,38 +1,57 @@
 const dns = require('dns');
 const mongoose = require('mongoose');
 
-let isConnected = false;
+let cachedPromise = null;
+let lastDbError = null;
 
 async function connectDB() {
   const mongoUri = process.env.MONGO_URI;
   if (!mongoUri) {
-    console.warn('[DB] MONGO_URI not found in .env — running with local fallback data.');
+    lastDbError = 'MONGO_URI environment variable is not set.';
+    console.warn('[DB] MONGO_URI not found — running with local fallback data.');
     return false;
   }
 
+  if (mongoose.connection.readyState === 1) {
+    lastDbError = null;
+    return true;
+  }
+
   // Ensure SRV records resolve reliably on Windows networks
-  if (mongoUri.startsWith('mongodb+srv://')) {
+  if (process.platform === 'win32' && mongoUri.startsWith('mongodb+srv://')) {
     try {
       dns.setServers(['8.8.8.8', '1.1.1.1']);
     } catch (_) {}
   }
 
-  try {
-    const conn = await mongoose.connect(mongoUri, {
-      serverSelectionTimeoutMS: 8000,
-    });
-    isConnected = conn.connection.readyState === 1;
-    console.log(`[DB] MongoDB connected: ${conn.connection.host} (database: ${conn.connection.name})`);
-    return true;
-  } catch (err) {
-    console.error('[DB] MongoDB connection failed:', err.message);
-    isConnected = false;
-    return false;
+  if (!cachedPromise) {
+    cachedPromise = mongoose
+      .connect(mongoUri, {
+        serverSelectionTimeoutMS: 8000,
+        bufferCommands: false,
+      })
+      .then((conn) => {
+        lastDbError = null;
+        console.log(`[DB] MongoDB connected: ${conn.connection.host} (database: ${conn.connection.name})`);
+        return true;
+      })
+      .catch((err) => {
+        cachedPromise = null;
+        lastDbError = err.message;
+        console.error('[DB] MongoDB connection failed:', err.message);
+        return false;
+      });
   }
+
+  return cachedPromise;
 }
 
 function getDbStatus() {
-  return mongoose.connection.readyState === 1 && isConnected;
+  return mongoose.connection.readyState === 1;
 }
 
-module.exports = { connectDB, getDbStatus };
+function getLastDbError() {
+  return lastDbError;
+}
+
+module.exports = { connectDB, getDbStatus, getLastDbError };
