@@ -1,0 +1,17 @@
+<%- include('../layouts/head', { pageTitle }) %>
+<%- include('../partials/navbar', { activePage, profile }) %>
+
+<main class="subpage-main">
+  <section class="section-block">
+    <div class="container">
+      <div class="glass-card notfound-card">
+        <span class="category-badge">404</span>
+        <h1 class="section-title">Page Not <span class="text-blue-accent">Found</span></h1>
+        <p class="body-copy">The route <code><%= currentPath %></code> does not exist in this portfolio.</p>
+        <a href="/" class="btn-primary">Back to Home →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer', { profile }) %>

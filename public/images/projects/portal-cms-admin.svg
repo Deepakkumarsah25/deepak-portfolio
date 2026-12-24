@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#070a10"/>
+  <rect x="24" y="20" width="592" height="320" rx="14" fill="#0e141f" stroke="#ec4899" stroke-opacity="0.32"/>
+  <rect x="24" y="20" width="136" height="320" rx="14" fill="#131b2b"/>
+  <text x="42" y="54" fill="#f472b6" font-family="monospace" font-size="12" font-weight="700">PORTAL CMS</text>
+  <rect x="42" y="76" width="98" height="24" rx="6" fill="#db2777" fill-opacity="0.25" stroke="#f472b6" stroke-opacity="0.5"/>
+  <text x="52" y="92" fill="#fbcfe8" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Leads &amp; News</text>
+  <rect x="42" y="114" width="88" height="10" rx="4" fill="#334155"/>
+  <rect x="42" y="138" width="76" height="10" rx="4" fill="#334155"/>
+  <rect x="42" y="162" width="92" height="10" rx="4" fill="#334155"/>
+  <rect x="180" y="42" width="200" height="72" rx="10" fill="#161f30" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="196" y="68" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Solar &amp; Public Inquiries</text>
+  <text x="196" y="96" fill="#4ade80" font-family="system-ui, sans-serif" font-size="20" font-weight="800">2,840</text>
+  <rect x="396" y="42" width="200" height="72" rx="10" fill="#161f30" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="412" y="68" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Published Initiatives</text>
+  <text x="412" y="96" fill="#f472b6" font-family="system-ui, sans-serif" font-size="20" font-weight="800">340+</text>
+  <rect x="180" y="132" width="416" height="186" rx="12" fill="#161f30" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="200" y="160" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Pallavi Pal &amp; Madan Ji Admin Panel</text>
+  <path d="M200 282 Q265 215 330 246 T460 205 T576 186" stroke="#ec4899" stroke-width="3" fill="none"/>
+  <path d="M200 292 Q265 245 330 264 T460 232 T576 218" stroke="#22c55e" stroke-width="2" fill="none" opacity="0.8"/>
+</svg>

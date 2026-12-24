@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#060812"/>
+  <rect x="24" y="20" width="592" height="320" rx="14" fill="#0d111d" stroke="#3b82f6" stroke-opacity="0.28"/>
+  <rect x="24" y="20" width="592" height="34" rx="14" fill="#151b2e"/>
+  <circle cx="46" cy="37" r="4.5" fill="#ef4444"/><circle cx="62" cy="37" r="4.5" fill="#f59e0b"/><circle cx="78" cy="37" r="4.5" fill="#22c55e"/>
+  <text x="320" y="41" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="11">www.ridtech.in</text>
+  <text x="52" y="96" fill="#2dd4bf" font-family="monospace" font-size="11" font-weight="700">SOFTWARE ENGINEERING STUDIO</text>
+  <text x="52" y="132" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="26" font-weight="800">RID Tech Pvt. Ltd.</text>
+  <text x="52" y="158" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Full-Cycle Web, Mobile &amp; Scalable Enterprise Products</text>
+  <rect x="52" y="182" width="128" height="32" rx="8" fill="#2563eb"/>
+  <text x="116" y="202" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Explore Services</text>
+  <rect x="380" y="76" width="212" height="146" rx="12" fill="#111827" stroke="#2dd4bf" stroke-opacity="0.35"/>
+  <circle cx="486" cy="134" r="36" fill="#2563eb" fill-opacity="0.22" stroke="#5eead4" stroke-width="2"/>
+  <path d="M472 134 L482 144 L502 124" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="486" y="196" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="11">Web • Mobile • Cloud</text>
+  <rect x="52" y="244" width="168" height="74" rx="10" fill="#131a2c" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="236" y="244" width="168" height="74" rx="10" fill="#131a2c" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="420" y="244" width="172" height="74" rx="10" fill="#131a2c" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="70" y="276" fill="#60a5fa" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Web Apps</text>
+  <text x="70" y="298" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">MERN &amp; Next-Gen UI</text>
+  <text x="254" y="276" fill="#5eead4" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Mobile Apps</text>
+  <text x="254" y="298" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Android &amp; Cross-Platform</text>
+  <text x="438" y="276" fill="#f472b6" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Growth &amp; SaaS</text>
+  <text x="438" y="298" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Enterprise Architecture</text>
+</svg>

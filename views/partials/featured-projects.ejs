@@ -1,0 +1,76 @@
+<section class="section-block" id="featuredProjectsSection">
+  <div class="container">
+    <div class="section-header reveal-on-scroll">
+      <div>
+        <div class="section-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>Selected Work</span>
+        </div>
+        <h2 class="section-title">Featured <span class="text-iridescent">Projects</span></h2>
+      </div>
+
+      <div class="project-header-controls">
+        <div class="filter-pills" data-project-filters data-default-filter="web">
+          <button type="button" class="filter-pill is-active" data-filter="web">Web Applications</button>
+          <button type="button" class="filter-pill" data-filter="admin">Admin Panels</button>
+          <button type="button" class="filter-pill" data-filter="mobile">Mobile Apps</button>
+        </div>
+
+        <a href="/projects" class="btn-outline btn-sm">
+          <span>All Projects</span>
+          <svg viewBox="0 0 24 24" class="icon-xs" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-stack-list" data-stack-container>
+      <% featuredProjects.forEach((project, idx) => { %>
+        <article
+          class="stack-project-card <%= project.filterGroup !== 'web' ? 'is-hidden' : '' %>"
+          data-project-group="<%= project.filterGroup %>"
+          data-stack-card
+        >
+          <span class="stack-card-index" aria-hidden="true"><%= String(idx + 1).padStart(2, '0') %></span>
+
+          <div class="stack-card-inner">
+            <div class="stack-card-media">
+              <img src="<%= project.thumbnail %>" alt="<%= project.title %>" loading="lazy" />
+            </div>
+
+            <div class="stack-card-content">
+              <div class="stack-card-head">
+                <h3 class="stack-card-title"><%= project.title %></h3>
+                <span class="category-badge"><%= project.category %></span>
+              </div>
+
+              <p class="stack-card-desc"><%= project.description %></p>
+
+              <div class="stack-card-tags">
+                <% project.tags.forEach((tag) => { %>
+                  <span class="stack-tech-pill"><%= tag %></span>
+                <% }) %>
+              </div>
+
+              <div class="stack-card-actions">
+                <% if (project.liveUrl) { %>
+                  <a href="<%= project.liveUrl %>" target="_blank" rel="noopener noreferrer" class="stack-btn stack-btn--live">
+                    <svg viewBox="0 0 24 24" class="icon-xs" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Live Website</span>
+                  </a>
+                <% } %>
+
+                <% if (project.statusBadge) { %>
+                  <span class="stack-status-pill"><%= project.statusBadge %></span>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#07111a"/>
+  <rect x="220" y="22" width="200" height="316" rx="28" fill="#0d1522" stroke="#38bdf8" stroke-width="2.4"/>
+  <rect x="286" y="34" width="68" height="10" rx="5" fill="#1e293b"/>
+  <text x="244" y="78" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="20" font-weight="800">Doit</text>
+  <text x="244" y="96" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">Daily Tasks &amp; Focus</text>
+  <rect x="236" y="114" width="168" height="44" rx="10" fill="#152236" stroke="#38bdf8" stroke-opacity="0.4"/>
+  <circle cx="256" cy="136" r="8" fill="#22c55e"/>
+  <rect x="274" y="130" width="96" height="10" rx="4" fill="#e2e8f0"/>
+  <rect x="236" y="168" width="168" height="44" rx="10" fill="#152236"/>
+  <circle cx="256" cy="190" r="8" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="274" y="184" width="108" height="10" rx="4" fill="#cbd5e1"/>
+  <rect x="236" y="222" width="168" height="44" rx="10" fill="#152236"/>
+  <circle cx="256" cy="244" r="8" stroke="#f472b6" stroke-width="2"/>
+  <rect x="274" y="238" width="88" height="10" rx="4" fill="#cbd5e1"/>
+  <rect x="248" y="286" width="144" height="32" rx="16" fill="#22c55e" fill-opacity="0.2" stroke="#4ade80"/>
+  <text x="320" y="306" text-anchor="middle" fill="#86efac" font-family="monospace" font-size="10" font-weight="700">PLAY STORE</text>
+</svg>

@@ -1,0 +1,170 @@
+<section class="hero-section">
+  <div class="container hero-grid">
+    <!-- Left Hero Content -->
+    <div class="hero-left">
+      <div class="greeting-pill">
+        <span class="wave-emoji" aria-hidden="true">👋</span>
+        <span><%= profile.greeting %></span>
+      </div>
+
+      <h1 class="hero-title hero-type-stage" id="heroRoleRotator" aria-live="polite">
+        <span class="hero-line" id="heroLine1">
+          <%= profile.roles[0].line1Prefix %> <span class="text-blue-soft"><%= profile.roles[0].line1Accent %></span>
+        </span>
+        <span class="hero-line" id="heroLine2">
+          <%= profile.roles[0].line2Prefix %> <span class="text-blue-accent"><%= profile.roles[0].line2Accent %></span>
+        </span>
+      </h1>
+
+      <div class="role-dots" id="roleDots" aria-label="Role highlights">
+        <% profile.roles.forEach((role, idx) => { %>
+          <button
+            type="button"
+            class="role-dot <%= idx === 0 ? 'is-active' : '' %>"
+            data-role-dot="<%= idx %>"
+            aria-label="<%= role.line1Prefix %> <%= role.line1Accent %> <%= role.line2Prefix %> <%= role.line2Accent %>"
+          ></button>
+        <% }) %>
+      </div>
+
+      <script id="heroRolesData" type="application/json"><%- JSON.stringify(profile.roles) %></script>
+
+      <p class="hero-subtitle" id="heroSubtitle">
+        <%= profile.roles[0].bio %>
+      </p>
+
+      <div class="hero-actions">
+        <a href="/projects" class="btn-primary">
+          <span>View My Work</span>
+          <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <div class="resume-dropdown-wrap" id="resumeDropdownWrap">
+          <button type="button" class="btn-outline" id="resumeDropdownBtn" aria-expanded="false">
+            <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Download Resume</span>
+          </button>
+
+          <div class="resume-dropdown-menu is-hidden" id="resumeDropdownMenu">
+            <a
+              href="<%= (resumes && resumes.fullstack && resumes.fullstack.filePath) ? '/resume/download/fullstack' : '/resume#fullstack-resume' %>"
+              class="resume-option-link"
+            >
+              <div>
+                <strong>Full Stack Developer</strong>
+                <span><%= (resumes && resumes.fullstack && resumes.fullstack.filePath) ? 'Download PDF ↓' : 'View Online Resume →' %></span>
+              </div>
+              <span class="resume-ext-pill">PDF</span>
+            </a>
+
+            <a
+              href="<%= (resumes && resumes.app && resumes.app.filePath) ? '/resume/download/app' : '/resume#app-resume' %>"
+              class="resume-option-link"
+            >
+              <div>
+                <strong>App Developer</strong>
+                <span><%= (resumes && resumes.app && resumes.app.filePath) ? 'Download PDF ↓' : 'View Online Resume →' %></span>
+              </div>
+              <span class="resume-ext-pill">PDF</span>
+            </a>
+
+            <a href="/resume" class="resume-view-all-link">Open Resume Section →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-row">
+        <% profile.socials.forEach((social) => { %>
+          <a href="<%= social.url %>" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="<%= social.name %>" title="<%= social.name %>">
+            <% if (social.icon === 'github') { %>
+              <svg viewBox="0 0 24 24" fill="currentColor" class="icon-md"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            <% } else if (social.icon === 'linkedin') { %>
+              <svg viewBox="0 0 24 24" fill="currentColor" class="icon-md"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <% } else { %>
+              <svg viewBox="0 0 24 24" fill="currentColor" class="icon-md"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <% } %>
+          </a>
+        <% }) %>
+      </div>
+    </div>
+
+    <!-- Right Hero Portrait + Orbiting Tech Badges -->
+    <div class="hero-right">
+      <div class="portrait-stage" id="portraitStage">
+        <div class="portrait-aura"></div>
+        <div class="portrait-ring"></div>
+
+        <!-- Portrait Container -->
+        <div class="portrait-frame" id="portraitFrame">
+          <% if (hasProfilePhoto) { %>
+            <img src="/images/profile.png" alt="<%= profile.fullName %>" class="portrait-photo" id="profilePhotoImg" />
+          <% } else { %>
+            <img src="" alt="<%= profile.fullName %>" class="portrait-photo is-hidden" id="profilePhotoImg" />
+            <div class="portrait-avatar-fallback" id="profileFallback">
+              <svg viewBox="0 0 320 380" class="avatar-svg" aria-label="Developer Portrait">
+                <defs>
+                  <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1e293b"/>
+                    <stop offset="100%" stop-color="#090d16"/>
+                  </linearGradient>
+                  <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#eab696"/>
+                    <stop offset="100%" stop-color="#c98a65"/>
+                  </linearGradient>
+                </defs>
+                <!-- Hair -->
+                <path d="M108 110 C104 68, 134 46, 166 48 C198 46, 222 68, 214 110 C208 86, 192 78, 160 80 C134 82, 114 90, 108 110 Z" fill="#111827"/>
+                <!-- Face & Neck -->
+                <rect x="142" y="150" width="36" height="44" rx="14" fill="#c98a65"/>
+                <path d="M114 102 C114 76, 206 76, 206 102 L204 134 C204 160, 182 174, 160 174 C138 174, 116 160, 116 134 Z" fill="url(#skinGrad)"/>
+                <!-- Beard & Smile -->
+                <path d="M118 136 C122 166, 142 176, 160 176 C178 176, 198 166, 202 136 C198 152, 182 158, 160 158 C138 158, 122 152, 118 136 Z" fill="#1f2937" opacity="0.85"/>
+                <path d="M148 148 Q160 156 172 148" stroke="#f8fafc" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <!-- Eyes -->
+                <circle cx="141" cy="118" r="4" fill="#111827"/>
+                <circle cx="179" cy="118" r="4" fill="#111827"/>
+                <path d="M131 108 Q141 104 150 108" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M170 108 Q179 104 189 108" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- Dark Collar Shirt & Folded Arms -->
+                <path d="M64 360 C68 250, 96 200, 142 190 L160 218 L178 190 C224 200, 252 250, 256 360 Z" fill="url(#shirtGrad)" stroke="#334155" stroke-width="1.5"/>
+                <path d="M142 190 L160 226 L178 190" fill="none" stroke="#475569" stroke-width="2"/>
+                <rect x="92" y="274" width="136" height="46" rx="22" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+              </svg>
+            </div>
+          <% } %>
+        </div>
+
+        <!-- 6 Floating Glass Tech Badges (Exact Positions) -->
+        <% profile.floatingBadges.forEach((badge) => { %>
+          <div class="tech-badge tech-badge--<%= badge.side %> tech-badge--<%= badge.position %>" data-tech="<%= badge.name %>">
+            <span class="tech-icon tech-icon--<%= badge.icon %>">
+              <% if (badge.icon === 'react') { %>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6"><circle cx="12" cy="12" r="2.2" fill="#38bdf8"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+              <% } else if (badge.icon === 'node') { %>
+                <span class="badge-chip badge-chip--node">JS</span>
+              <% } else if (badge.icon === 'mongodb') { %>
+                <svg viewBox="0 0 24 24" fill="#22c55e"><path d="M12 2C9.5 6.5 7 9.5 7 13.5a5 5 0 004.5 4.97V22h1v-3.53A5 5 0 0017 13.5C17 9.5 14.5 6.5 12 2z"/></svg>
+              <% } else if (badge.icon === 'js') { %>
+                <span class="badge-chip badge-chip--js">JS</span>
+              <% } else if (badge.icon === 'ts') { %>
+                <span class="badge-chip badge-chip--ts">TS</span>
+              <% } else { %>
+                <svg viewBox="0 0 24 24" fill="#f8fafc"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.38-3.37-1.38-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.64-1.36-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0112 6.97c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0022 12.26C22 6.58 17.52 2 12 2z"/></svg>
+              <% } %>
+            </span>
+            <span class="tech-label"><%= badge.name %></span>
+          </div>
+        <% }) %>
+      </div>
+
+      <div class="portrait-nameplate">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="portrait-name-text">Deepak Kumar Sah</span>
+      </div>
+    </div>
+  </div>
+</section>

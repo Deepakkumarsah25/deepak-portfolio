@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="mjBg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06281e"/>
+      <stop offset="100%" stop-color="#0b1320"/>
+    </linearGradient>
+    <linearGradient id="sunG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#mjBg)"/>
+  <rect x="24" y="20" width="592" height="320" rx="14" fill="#0d171c" stroke="#22c55e" stroke-opacity="0.3"/>
+  <rect x="24" y="20" width="592" height="34" rx="14" fill="#132229"/>
+  <circle cx="46" cy="37" r="4.5" fill="#ef4444"/><circle cx="62" cy="37" r="4.5" fill="#f59e0b"/><circle cx="78" cy="37" r="4.5" fill="#22c55e"/>
+  <text x="320" y="41" text-anchor="middle" fill="#86efac" font-family="monospace" font-size="11">madanjiwebsite.vercel.app</text>
+  <circle cx="496" cy="136" r="48" fill="url(#sunG)" opacity="0.9"/>
+  <circle cx="496" cy="136" r="68" stroke="#fde047" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="52" y="102" fill="#4ade80" font-family="monospace" font-size="11" font-weight="700">BHOPAL &amp; MADHYA PRADESH</text>
+  <text x="52" y="138" fill="#ffffff" font-family="system-ui, sans-serif" font-size="25" font-weight="800">Madan Ji Solar Energy</text>
+  <text x="52" y="164" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">On-Grid • Off-Grid • Hybrid Solar Systems</text>
+  <rect x="52" y="186" width="142" height="32" rx="8" fill="#16a34a"/>
+  <text x="123" y="206" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Get Solar Quote</text>
+  <!-- Solar Panel Grid Graphic -->
+  <rect x="52" y="242" width="536" height="78" rx="12" fill="#11222b" stroke="#22c55e" stroke-opacity="0.25"/>
+  <text x="74" y="274" fill="#fde047" font-family="system-ui, sans-serif" font-size="13" font-weight="700">On-Grid Solar</text>
+  <text x="74" y="294" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Net Metering &amp; Savings</text>
+  <text x="256" y="274" fill="#4ade80" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Off-Grid Backup</text>
+  <text x="256" y="294" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">24×7 Battery Power</text>
+  <text x="438" y="274" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Hybrid Systems</text>
+  <text x="438" y="294" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Installation &amp; Support</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#05060b"/>
+  <rect x="24" y="20" width="592" height="320" rx="14" fill="#0b0e17" stroke="#2dd4bf" stroke-opacity="0.35"/>
+  <rect x="24" y="20" width="592" height="34" rx="14" fill="#121624"/>
+  <circle cx="46" cy="37" r="4.5" fill="#ef4444"/><circle cx="62" cy="37" r="4.5" fill="#f59e0b"/><circle cx="78" cy="37" r="4.5" fill="#22c55e"/>
+  <text x="320" y="41" text-anchor="middle" fill="#5eead4" font-family="monospace" font-size="11">deepak-ai.onrender.com</text>
+  <circle cx="112" cy="126" r="34" fill="#2dd4bf" fill-opacity="0.18" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="112" y="132" text-anchor="middle" fill="#5eead4" font-family="monospace" font-size="15" font-weight="800">AI</text>
+  <text x="166" y="114" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="800">Deepak AI Assistant</text>
+  <text x="166" y="140" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Intelligent Chat • Code Generation • Real-Time Responses</text>
+  <rect x="52" y="180" width="536" height="44" rx="10" fill="#131926" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="72" y="207" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">User: Build a responsive MERN dashboard API...</text>
+  <rect x="52" y="236" width="536" height="78" rx="12" fill="#0f1b24" stroke="#2dd4bf" stroke-opacity="0.3"/>
+  <text x="72" y="264" fill="#5eead4" font-family="monospace" font-size="11" font-weight="700">DEEPAK AI RESPONSE</text>
+  <rect x="72" y="278" width="420" height="8" rx="4" fill="#334155"/>
+  <rect x="72" y="294" width="310" height="8" rx="4" fill="#1e293b"/>
+</svg>

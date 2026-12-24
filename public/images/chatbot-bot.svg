@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 104" fill="none">
+  <defs>
+    <linearGradient id="botBody" x1="20" y1="54" x2="76" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4c3599"/>
+      <stop offset="100%" stop-color="#27195e"/>
+    </linearGradient>
+    <linearGradient id="botShell" x1="18" y1="10" x2="78" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f3ecff"/>
+      <stop offset="100%" stop-color="#c9b8f5"/>
+    </linearGradient>
+    <linearGradient id="botScarf" x1="28" y1="54" x2="68" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="eyeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Subtle Ground Shadow -->
+  <ellipse cx="48" cy="99" rx="22" ry="3.5" fill="#000000" fill-opacity="0.42"/>
+
+  <!-- Top Helmet Crest -->
+  <rect x="40" y="6" width="16" height="9" rx="4" fill="url(#botShell)" stroke="#1e1640" stroke-width="2.4"/>
+
+  <!-- Side Blue Headphones -->
+  <rect x="11" y="29" width="10" height="22" rx="5" fill="#2563eb" stroke="#1e1640" stroke-width="2.4"/>
+  <rect x="75" y="29" width="10" height="22" rx="5" fill="#2563eb" stroke="#1e1640" stroke-width="2.4"/>
+  <circle cx="15" cy="40" r="2.2" fill="#7dd3fc"/>
+  <circle cx="81" cy="40" r="2.2" fill="#7dd3fc"/>
+
+  <!-- Helmet Head -->
+  <rect x="19" y="13" width="58" height="45" rx="18" fill="url(#botShell)" stroke="#1e1640" stroke-width="2.6"/>
+
+  <!-- Dark Visor Face -->
+  <rect x="25" y="21" width="46" height="31" rx="11" fill="#090d24" stroke="#312e81" stroke-width="1.6"/>
+
+  <!-- Glowing Violet Visor Eyes -->
+  <rect x="34" y="29" width="8" height="14" rx="4" fill="#e9d5ff" filter="url(#eyeGlow)"/>
+  <rect x="54" y="29" width="8" height="14" rx="4" fill="#e9d5ff" filter="url(#eyeGlow)"/>
+
+  <!-- Arms & Gloves -->
+  <path d="M27 62 L18 76" stroke="#c9b8f5" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="17" cy="78" r="5.5" fill="#312170" stroke="#1e1640" stroke-width="2.2"/>
+  <path d="M69 62 L78 76" stroke="#c9b8f5" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="79" cy="78" r="5.5" fill="#312170" stroke="#1e1640" stroke-width="2.2"/>
+
+  <!-- Legs & Boots -->
+  <rect x="33" y="84" width="12" height="12" rx="5" fill="url(#botShell)" stroke="#1e1640" stroke-width="2.4"/>
+  <rect x="51" y="84" width="12" height="12" rx="5" fill="url(#botShell)" stroke="#1e1640" stroke-width="2.4"/>
+
+  <!-- Torso Suit -->
+  <rect x="29" y="58" width="38" height="30" rx="12" fill="url(#botBody)" stroke="#1e1640" stroke-width="2.6"/>
+  <ellipse cx="48" cy="71" rx="11" ry="8" fill="#efe9ff" stroke="#1e1640" stroke-width="1.6"/>
+
+  <!-- Blue Neck Scarf -->
+  <path d="M28 57 Q48 65 68 57 Q66 63 48 66 Q30 63 28 57 Z" fill="url(#botScarf)" stroke="#1e1640" stroke-width="2"/>
+  <path d="M52 61 L59 69 L53 71 L48 63 Z" fill="#2563eb" stroke="#1e1640" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

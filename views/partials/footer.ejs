@@ -1,0 +1,31 @@
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo-link" aria-label="Back to Home">
+          <img src="/images/portfolio-logo.svg" alt="Portfolio Icon" class="brand-emblem brand-emblem--sm" />
+          <span class="brand-text">Portfolio</span>
+        </a>
+        <span class="footer-copy">© <%= new Date().getFullYear() %> <%= profile.fullName %> • Built with Express &amp; EJS</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/projects">Projects</a>
+        <a href="/images">Images</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <%- include('./chatbot') %>
+
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script src="/js/bg-animation.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/chatbot.js"></script>
+  <% if (typeof extraJs !== 'undefined' && extraJs) { %>
+    <script src="<%= extraJs %>"></script>
+  <% } %>
+</body>
+</html>

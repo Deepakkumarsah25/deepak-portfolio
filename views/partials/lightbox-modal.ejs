@@ -1,0 +1,100 @@
+<!-- Interactive Studio Lightbox Modal -->
+<div class="lightbox-modal" id="lightboxModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image Studio Inspector">
+  <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+
+  <div class="lightbox-shell">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close lightbox (Esc)">✕</button>
+
+    <div class="lightbox-main">
+      <!-- Top Floating Zoom & Mode Toolbar -->
+      <div class="lightbox-toolbar">
+        <div class="toolbar-group">
+          <button type="button" class="tb-btn" id="zoomOutBtn" title="Zoom out">−</button>
+          <span class="tb-readout" id="zoomReadout">100%</span>
+          <button type="button" class="tb-btn" id="zoomInBtn" title="Zoom in">+</button>
+          <button type="button" class="tb-btn" id="zoomResetBtn" title="Reset view">Reset</button>
+        </div>
+
+        <div class="toolbar-group">
+          <button type="button" class="tb-btn" id="splitCompareBtn" title="Before/After filter split">Split View</button>
+          <button type="button" class="tb-btn" id="slideshowBtn" title="Play/Pause slideshow (Space)">▶ Slideshow</button>
+        </div>
+      </div>
+
+      <!-- Stage Canvas -->
+      <div class="lightbox-stage" id="lightboxStage">
+        <button type="button" class="stage-nav stage-nav--prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+
+        <div class="stage-media-wrap" id="stageMediaWrap">
+          <img src="" alt="" class="stage-img" id="lightboxImg" crossorigin="anonymous" />
+          <div class="stage-split-overlay" id="stageSplitOverlay">
+            <img src="" alt="" class="stage-img stage-img--original" id="lightboxImgOriginal" crossorigin="anonymous" />
+            <span class="split-tag split-tag--before">Original</span>
+          </div>
+          <div class="split-divider" id="splitDivider">
+            <span class="split-handle">⇄</span>
+          </div>
+        </div>
+
+        <button type="button" class="stage-nav stage-nav--next" id="lightboxNext" aria-label="Next image">›</button>
+      </div>
+
+      <!-- Filmstrip Scrubber -->
+      <div class="lightbox-filmstrip" id="lightboxFilmstrip" aria-label="Image filmstrip"></div>
+    </div>
+
+    <!-- Right Studio Inspector Sidebar -->
+    <aside class="lightbox-inspector">
+      <div class="inspector-header">
+        <h3 class="inspector-title" id="inspectorTitle">Title</h3>
+        <span class="category-badge" id="inspectorCategory">Category</span>
+      </div>
+      <p class="inspector-desc" id="inspectorDesc"></p>
+
+      <div class="inspector-section">
+        <div class="inspector-label">Color Palette <span class="hint-text">(Click to copy)</span></div>
+        <div class="palette-row" id="paletteRow"></div>
+      </div>
+
+      <div class="inspector-section">
+        <div class="inspector-label">Specs &amp; EXIF</div>
+        <dl class="specs-list">
+          <div><dt>Camera / Engine</dt><dd id="specCamera">—</dd></div>
+          <div><dt>Client / Series</dt><dd id="specClient">—</dd></div>
+          <div><dt>Resolution</dt><dd id="specResolution">—</dd></div>
+          <div><dt>Year</dt><dd id="specYear">—</dd></div>
+        </dl>
+      </div>
+
+      <div class="inspector-section">
+        <div class="inspector-label-row">
+          <span class="inspector-label">Live Grade</span>
+          <button type="button" class="link-reset" id="gradeResetBtn">Reset</button>
+        </div>
+
+        <div class="grade-controls">
+          <label class="grade-row">
+            <span>Brightness</span>
+            <input type="range" id="gradeBrightness" min="60" max="150" value="100" />
+            <span class="grade-val" id="valBrightness">100%</span>
+          </label>
+          <label class="grade-row">
+            <span>Contrast</span>
+            <input type="range" id="gradeContrast" min="60" max="160" value="100" />
+            <span class="grade-val" id="valContrast">100%</span>
+          </label>
+          <label class="grade-row">
+            <span>Saturation</span>
+            <input type="range" id="gradeSaturation" min="0" max="180" value="100" />
+            <span class="grade-val" id="valSaturation">100%</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="inspector-actions">
+        <button type="button" class="btn-outline btn-sm" id="inspectorLikeBtn">♡ Like (<span id="inspectorLikesCount">0</span>)</button>
+        <button type="button" class="btn-primary btn-sm" id="inspectorCopyLinkBtn">Copy Link</button>
+      </div>
+    </aside>
+  </div>
+</div>

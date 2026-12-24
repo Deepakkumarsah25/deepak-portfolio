@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="pfBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#11131c"/>
+      <stop offset="100%" stop-color="#07080d"/>
+    </linearGradient>
+    <linearGradient id="pfGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="52%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Glass Squircle -->
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#pfBg)" stroke="url(#pfGrad)" stroke-width="2.4"/>
+
+  <!-- Back Page Layer -->
+  <rect x="21" y="13" width="26" height="33" rx="4.5" fill="#0d111a" stroke="#5eead4" stroke-opacity="0.7" stroke-width="2"/>
+
+  <!-- Front Page Sheet with Folded Corner -->
+  <path d="M17 22 C17 19.8 18.8 18 21 18 H35 L43 26 V47 C43 49.2 41.2 51 39 51 H21 C18.8 51 17 49.2 17 47 V22 Z" fill="#111624" stroke="#f8fafc" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M35 18 V26 H43" stroke="url(#pfGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Page Content Lines -->
+  <path d="M23 32 H37" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M23 38.5 H37" stroke="url(#pfGrad)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M23 45 H32" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

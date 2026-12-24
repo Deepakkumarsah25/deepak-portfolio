@@ -1,0 +1,134 @@
+<section class="section-block" id="contactSection">
+  <div class="container contact-grid">
+    <!-- Left Contact Info Card -->
+    <div class="glass-card contact-info-card anim-slide-left" data-spotlight-card>
+      <div class="card-spotlight"></div>
+
+      <div class="about-status-row">
+        <div class="section-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>Get In Touch</span>
+        </div>
+        <span class="live-status-pill">
+          <span class="pulse-dot"></span>
+          Direct Contact
+        </span>
+      </div>
+
+      <h2 class="section-title">Let's Build Something <span class="text-iridescent">Great</span></h2>
+      <p class="body-copy">
+        Have a web application, admin panel, mobile app, or server deployment project in mind? Reach out directly via email, phone, or the message form.
+      </p>
+
+      <div class="contact-methods">
+        <!-- Email Block -->
+        <div class="contact-item-card">
+          <div class="contact-item-left">
+            <span class="contact-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="contact-item-text">
+              <span class="contact-method-label">Email Address</span>
+              <a href="mailto:<%= profile.email %>" class="contact-method-val contact-link-val"><%= profile.email %></a>
+            </div>
+          </div>
+
+          <div class="contact-item-actions">
+            <button type="button" class="mini-action-btn" data-copy="<%= profile.email %>">Copy</button>
+            <a href="mailto:<%= profile.email %>" class="mini-action-btn mini-action-btn--accent">Mail ↗</a>
+          </div>
+        </div>
+
+        <!-- Phone Block -->
+        <div class="contact-item-card">
+          <div class="contact-item-left">
+            <span class="contact-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0122 16.92z" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="contact-item-text">
+              <span class="contact-method-label">Phone Number</span>
+              <a href="tel:+91<%= profile.phone %>" class="contact-method-val contact-link-val">+91 <%= profile.phone %></a>
+            </div>
+          </div>
+
+          <div class="contact-item-actions">
+            <button type="button" class="mini-action-btn" data-copy="<%= profile.phone %>">Copy</button>
+            <a href="tel:+91<%= profile.phone %>" class="mini-action-btn mini-action-btn--accent">Call ↗</a>
+          </div>
+        </div>
+
+        <!-- Location Block -->
+        <div class="contact-item-card">
+          <div class="contact-item-left">
+            <span class="contact-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <div class="contact-item-text">
+              <span class="contact-method-label">Location</span>
+              <span class="contact-method-val"><%= profile.location %></span>
+            </div>
+          </div>
+
+          <span class="mono-chip">IST</span>
+        </div>
+      </div>
+
+      <div class="contact-socials-row">
+        <% profile.socials.forEach((s) => { %>
+          <a href="<%= s.url %>" target="_blank" rel="noopener noreferrer" class="tech-tag contact-social-pill"><%= s.name %> ↗</a>
+        <% }) %>
+      </div>
+    </div>
+
+    <!-- Right Contact Form Card -->
+    <form class="glass-card contact-form anim-slide-right" id="contactForm" data-spotlight-card>
+      <div class="card-spotlight"></div>
+      <div class="card-head-row">
+        <div>
+          <h3 class="card-subtitle">Send a Direct Message</h3>
+          <p class="contact-form-sub">Discuss your project requirements, timeline, or collaboration.</p>
+        </div>
+        <span class="mono-chip">Quick Response</span>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-field">
+          <label for="contactName">Your Name</label>
+          <input type="text" id="contactName" name="name" placeholder="Enter your name" required />
+        </div>
+        <div class="form-field">
+          <label for="contactEmail">Email Address</label>
+          <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="contactSubject">Project Type / Subject</label>
+        <input type="text" id="contactSubject" name="subject" placeholder="Web App, Admin Panel, Mobile App, or Deployment" />
+      </div>
+
+      <div class="form-field">
+        <label for="contactMessage">Message</label>
+        <textarea id="contactMessage" name="message" rows="5" placeholder="Share your project idea, timeline & goals..." required></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary contact-submit-btn">
+          <span>Send Message</span>
+          <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <p class="form-status" id="contactStatus" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>

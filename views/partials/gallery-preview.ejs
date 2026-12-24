@@ -1,0 +1,38 @@
+<section class="section-block section-block--compact" id="visualArchiveSection">
+  <div class="container">
+    <div class="section-header anim-fade-up">
+      <div>
+        <div class="section-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>Visual Archive</span>
+        </div>
+        <h2 class="section-title">Interactive <span class="text-iridescent">Showcase</span></h2>
+      </div>
+
+      <a href="/images" class="btn-primary btn-sm">
+        <span>Open Full Gallery</span>
+        <svg viewBox="0 0 24 24" class="icon-xs" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="gallery-preview-grid">
+      <% galleryPreview.forEach((shot, idx) => { %>
+        <a href="/images?img=<%= shot.id %>" class="preview-shot-card anim-pop-up" style="--stagger: <%= idx * 90 %>ms" data-tilt-card data-spotlight-card>
+          <div class="card-spotlight"></div>
+          <div class="preview-shot-media">
+            <img src="<%= shot.src %>" alt="<%= shot.title %>" loading="lazy" />
+            <div class="preview-shot-overlay">
+              <span class="preview-view-pill">VIEW ↗</span>
+            </div>
+          </div>
+          <div class="preview-shot-meta">
+            <span class="preview-shot-title"><%= shot.title %></span>
+            <span class="preview-shot-cat"><%= shot.category %></span>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>

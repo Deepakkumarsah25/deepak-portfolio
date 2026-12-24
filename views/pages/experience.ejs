@@ -1,0 +1,9 @@
+<%- include('../layouts/head', { pageTitle }) %>
+<%- include('../partials/navbar', { activePage, profile }) %>
+
+<main class="subpage-main">
+  <%- include('../partials/experience-section', { experiences }) %>
+  <%- include('../partials/skills-section', { skillGroups }) %>
+</main>
+
+<%- include('../partials/footer', { profile }) %>

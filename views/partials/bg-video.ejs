@@ -1,0 +1,17 @@
+<!-- Separated Creative Background Video & WebGL Animation Layer -->
+<div class="bg-stage" id="bgStage" aria-hidden="true">
+  <canvas class="bg-webgl-canvas" id="bgShaderCanvas"></canvas>
+  <canvas class="bg-particles-canvas" id="bgParticlesCanvas"></canvas>
+
+  <video
+    class="bg-video-el <%= bgVideoUrl ? '' : 'is-hidden' %>"
+    id="bgVideoEl"
+    autoplay
+    muted
+    loop
+    playsinline
+    <% if (bgVideoUrl) { %>src="<%= bgVideoUrl %>"<% } %>
+  ></video>
+
+  <div class="bg-vignette"></div>
+</div>

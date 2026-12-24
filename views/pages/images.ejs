@@ -1,0 +1,91 @@
+<%- include('../layouts/head', { pageTitle, extraCss: '/css/gallery.css' }) %>
+<%- include('../partials/navbar', { activePage, profile }) %>
+
+<main class="gallery-page-main">
+  <!-- Gallery Hero & Interactive Controls -->
+  <section class="gallery-header-section">
+    <div class="container">
+      <div class="gallery-hero-row">
+        <div>
+          <div class="section-eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>Visual Archive</span>
+          </div>
+          <h1 class="gallery-page-title">
+            Selected Works / <span class="text-blue-accent">Interactive Gallery</span>
+          </h1>
+          <p class="gallery-page-sub">
+            Curated photography, 3D motion, architecture, and product visuals — hover cards for 3D tilt, switch layouts, or open any frame in Studio Inspector.
+          </p>
+        </div>
+
+        <div class="gallery-header-actions">
+          <div class="gallery-search-box">
+            <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="gallerySearch" placeholder="Search shots, tags, cameras..." aria-label="Search gallery" />
+          </div>
+
+          <button type="button" class="btn-outline btn-sm" id="favoritesFilterBtn" title="Toggle saved favorites">
+            <span>♡ Favorites</span>
+            <span class="fav-count-badge" id="favoritesCount">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Pills + Layout Mode Switcher -->
+      <div class="gallery-controls-bar">
+        <div class="filter-pills" id="galleryCategories">
+          <% categories.forEach((cat, idx) => { %>
+            <button type="button" class="filter-pill <%= idx === 0 ? 'is-active' : '' %>" data-category="<%= cat %>">
+              <span><%= cat %></span>
+            </button>
+          <% }) %>
+        </div>
+
+        <div class="gallery-right-tools">
+          <select id="gallerySort" class="gallery-select" aria-label="Sort images">
+            <option value="featured">Sort: Featured</option>
+            <option value="likes">Sort: Most Liked</option>
+            <option value="newest">Sort: Newest</option>
+          </select>
+
+          <div class="layout-switcher" role="group" aria-label="Gallery layout modes">
+            <button type="button" class="layout-btn is-active" data-layout="masonry">Masonry</button>
+            <button type="button" class="layout-btn" data-layout="bento">Bento</button>
+            <button type="button" class="layout-btn" data-layout="flow">3D Flow</button>
+            <button type="button" class="layout-btn" data-layout="strip">Strip</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Grid / Coverflow Container -->
+  <section class="gallery-stage-section">
+    <div class="container">
+      <div id="galleryStatusLine" class="gallery-status-line">
+        Showing <strong id="visibleCount"><%= galleryItems.length %></strong> visual works
+      </div>
+
+      <!-- Main Dynamic Gallery Wrapper -->
+      <div class="gallery-grid layout-masonry" id="galleryGrid"></div>
+
+      <!-- Empty State -->
+      <div class="gallery-empty is-hidden" id="galleryEmpty">
+        <p>No matching visual works found.</p>
+        <button type="button" class="btn-outline btn-sm" id="resetFiltersBtn">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Floating Cursor Pill for Gallery Cards -->
+  <div class="gallery-cursor-pill" id="galleryCursorPill" aria-hidden="true">VIEW</div>
+</main>
+
+<!-- Initial Server Data Hydration -->
+<script id="initialGalleryData" type="application/json"><%- JSON.stringify(galleryItems) %></script>
+
+<%- include('../partials/lightbox-modal') %>
+<%- include('../partials/footer', { profile, extraJs: '/js/gallery.js' }) %>

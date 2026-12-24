@@ -1,0 +1,102 @@
+<%- include('../layouts/head', { pageTitle }) %>
+<%- include('../partials/navbar', { activePage, profile }) %>
+
+<main class="subpage-main">
+  <section class="section-block">
+    <div class="container">
+      <!-- Dedicated Dual Resume Download Cards (Full Stack & App Developer) -->
+      <div class="resume-dual-grid no-print">
+        <div class="glass-card resume-role-card" id="fullstack-resume">
+          <div class="card-head-row">
+            <span class="category-badge">Role 01</span>
+            <span class="mono-chip"><%= (resumes && resumes.fullstack && resumes.fullstack.filePath) ? 'PDF Ready' : 'Online View' %></span>
+          </div>
+          <h2 class="resume-card-title">Full Stack Developer Resume</h2>
+          <p class="body-copy">
+            MERN Stack, Python, RESTful APIs, RBAC Security, Ubuntu, PM2, Nginx &amp; Cloudflare Deployment.
+          </p>
+          <% if (resumes && resumes.fullstack && resumes.fullstack.filePath) { %>
+            <a href="/resume/download/fullstack" class="btn-primary btn-sm">
+              Download Full Stack PDF ↓
+            </a>
+          <% } else { %>
+            <button type="button" class="btn-outline btn-sm" onclick="window.print()">Print / Save Full Stack PDF</button>
+          <% } %>
+        </div>
+
+        <div class="glass-card resume-role-card" id="app-resume">
+          <div class="card-head-row">
+            <span class="category-badge">Role 02</span>
+            <span class="mono-chip"><%= (resumes && resumes.app && resumes.app.filePath) ? 'PDF Ready' : 'Online View' %></span>
+          </div>
+          <h2 class="resume-card-title">App Developer Resume</h2>
+          <p class="body-copy">
+            React Native, Android &amp; iOS Apps (VIP Party, Doit, Trackbez on Play Store &amp; Artverse), Firebase &amp; FCM.
+          </p>
+          <% if (resumes && resumes.app && resumes.app.filePath) { %>
+            <a href="/resume/download/app" class="btn-primary btn-sm">
+              Download App Developer PDF ↓
+            </a>
+          <% } else { %>
+            <button type="button" class="btn-outline btn-sm" onclick="window.print()">Print / Save App Dev PDF</button>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="glass-card resume-sheet">
+        <div class="resume-top">
+          <div>
+            <h1 class="section-title"><%= profile.fullName %></h1>
+            <p class="text-blue-soft resume-role">Full Stack MERN Developer</p>
+            <p class="body-copy"><%= profile.location %> • <%= profile.email %></p>
+          </div>
+          <button type="button" class="btn-primary btn-sm no-print" onclick="window.print()">Print / Save PDF</button>
+        </div>
+
+        <hr class="divider-line" />
+
+        <div class="resume-section">
+          <h3>Summary</h3>
+          <p class="body-copy"><%= profile.bio %></p>
+        </div>
+
+        <div class="resume-section">
+          <h3>Experience</h3>
+          <% experiences.forEach((exp) => { %>
+            <div class="resume-item">
+              <div class="resume-item-head">
+                <strong><%= exp.role %> — <%= exp.company %></strong>
+                <span><%= exp.period %></span>
+              </div>
+              <p class="body-copy"><%= exp.summary %></p>
+            </div>
+          <% }) %>
+        </div>
+
+        <div class="resume-section">
+          <h3>Key Projects</h3>
+          <% projects.forEach((proj) => { %>
+            <div class="resume-item">
+              <div class="resume-item-head">
+                <strong><%= proj.title %> (<%= proj.category %>)</strong>
+                <span><%= proj.tags.join(' • ') %></span>
+              </div>
+              <p class="body-copy"><%= proj.description %></p>
+            </div>
+          <% }) %>
+        </div>
+
+        <div class="resume-section">
+          <h3>Technical Skills</h3>
+          <div class="tag-list">
+            <% skillGroups.forEach((grp) => { grp.items.forEach((s) => { %>
+              <span class="tech-tag"><%= typeof s === 'string' ? s : s.name %></span>
+            <% }) }) %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer', { profile }) %>

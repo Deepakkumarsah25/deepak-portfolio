@@ -1,0 +1,77 @@
+<section class="section-block" id="experienceSection">
+  <div class="container">
+    <div class="section-header anim-fade-up">
+      <div>
+        <div class="section-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>Career &amp; Training</span>
+        </div>
+        <h2 class="section-title">Work <span class="text-iridescent">Experience</span></h2>
+      </div>
+
+      <div class="filter-pills" data-exp-filters>
+        <button type="button" class="filter-pill is-active" data-exp-group="all">All (<%= experiences.length %>)</button>
+        <button type="button" class="filter-pill" data-exp-group="professional">Professional</button>
+        <button type="button" class="filter-pill" data-exp-group="internship">Internships &amp; Training</button>
+      </div>
+    </div>
+
+    <div class="timeline-stage" data-timeline-stage>
+      <div class="timeline-beam" aria-hidden="true">
+        <div class="timeline-beam-fill"></div>
+      </div>
+
+      <div class="timeline-list" data-exp-list>
+        <% experiences.forEach((exp, idx) => { %>
+          <article
+            class="glass-card timeline-card anim-slide-right"
+            style="--stagger: <%= idx * 120 %>ms"
+            data-exp-group="<%= exp.group %>"
+            data-spotlight-card
+          >
+            <div class="card-spotlight"></div>
+            <span class="timeline-node <%= exp.isCurrent ? 'is-current' : '' %>" aria-hidden="true"></span>
+
+            <div class="timeline-top">
+              <div>
+                <div class="timeline-badges">
+                  <span class="category-badge"><%= exp.type %></span>
+                  <% if (exp.location) { %>
+                    <span class="mono-chip"><%= exp.location %></span>
+                  <% } %>
+                </div>
+                <h3 class="timeline-role"><%= exp.role %></h3>
+                <p class="timeline-company"><%= exp.company %></p>
+              </div>
+
+              <span class="timeline-period <%= exp.isCurrent ? 'is-current' : '' %>">
+                <% if (exp.isCurrent) { %>
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                <% } %>
+                <span><%= exp.period %></span>
+              </span>
+            </div>
+
+            <% if (exp.summary) { %>
+              <p class="timeline-summary"><%= exp.summary %></p>
+            <% } %>
+
+            <ul class="timeline-bullets">
+              <% exp.highlights.forEach((item) => { %>
+                <li><%- item %></li>
+              <% }) %>
+            </ul>
+
+            <% if (exp.stack && exp.stack.length) { %>
+              <div class="timeline-stack">
+                <% exp.stack.forEach((tech) => { %>
+                  <span class="stack-tech-pill"><%= tech %></span>
+                <% }) %>
+              </div>
+            <% } %>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>

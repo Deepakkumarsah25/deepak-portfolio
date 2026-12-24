@@ -1,0 +1,68 @@
+<!-- Fixed Bottom-Right AI Portfolio Chatbot Widget -->
+<div class="chatbot-root no-print" id="chatbotRoot">
+  <!-- Chat Window -->
+  <section
+    class="chatbot-window is-hidden"
+    id="chatbotWindow"
+    role="dialog"
+    aria-label="Ask Deepak's AI Assistant"
+    aria-hidden="true"
+  >
+    <header class="chatbot-head">
+      <div class="chatbot-head-left">
+        <img src="/images/chatbot-bot.svg" alt="Assistant Bot" class="chatbot-avatar-sm" />
+        <div>
+          <div class="chatbot-title">Deepak's AI Assistant</div>
+          <div class="chatbot-status">
+            <span class="pulse-dot"></span>
+            <span>Ask in Any Language</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="chatbot-close" id="chatbotClose" aria-label="Close chat">✕</button>
+    </header>
+
+    <div class="chatbot-messages" id="chatbotMessages">
+      <div class="chat-msg chat-msg--bot">
+        <div class="chat-bubble">
+          Hi! Ask me anything about <strong>Deepak Kumar Sah</strong> — his projects, experience, skills, mobile apps, or contact details in <strong>English, Hindi, Hinglish, or any language</strong>!
+        </div>
+      </div>
+    </div>
+
+    <div class="chatbot-quick-chips" id="chatbotChips">
+      <button type="button" class="chat-chip" data-chat-prompt="Tell me about Deepak">About Deepak</button>
+      <button type="button" class="chat-chip" data-chat-prompt="Show all live projects">Projects</button>
+      <button type="button" class="chat-chip" data-chat-prompt="What is his work experience?">Experience</button>
+      <button type="button" class="chat-chip" data-chat-prompt="Deepak ke bare me Hindi me batao">हिन्दी / Hinglish</button>
+    </div>
+
+    <form class="chatbot-form" id="chatbotForm">
+      <input
+        type="text"
+        id="chatbotInput"
+        placeholder="Ask about projects, skills, experience..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="chatbot-send-btn" aria-label="Send message">
+        <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- Fixed Bottom-Right Mascot Launcher Button -->
+  <button
+    type="button"
+    class="chatbot-launcher"
+    id="chatbotToggle"
+    aria-label="Open Portfolio Chatbot"
+    aria-expanded="false"
+  >
+    <span class="chatbot-launcher-ring" aria-hidden="true"></span>
+    <img src="/images/chatbot-bot.svg" alt="Chat with Portfolio Bot" class="chatbot-mascot-img" />
+    <span class="chatbot-online-badge" aria-hidden="true"></span>
+  </button>
+</div>
