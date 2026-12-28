@@ -1080,18 +1080,27 @@ button, input, textarea, select {
 .stack-card-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 10px;
   margin-top: 4px;
+}
+
+.stack-card-btn-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .stack-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 18px;
+  padding: 8px 14px;
   border-radius: 10px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
@@ -1120,6 +1129,278 @@ button, input, textarea, select {
 .stack-btn--repo:hover {
   background: rgba(37, 99, 235, 0.16);
   border-color: var(--blue-bright);
+}
+
+.stack-btn--details {
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  color: #dbeafe;
+  background: rgba(37, 99, 235, 0.18);
+  cursor: pointer;
+}
+
+.stack-btn--details:hover {
+  background: rgba(37, 99, 235, 0.32);
+  border-color: var(--blue-bright);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Project Details Case-Study Modal */
+.project-detail-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.project-detail-modal.is-hidden {
+  display: none;
+}
+
+.pdm-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 6, 14, 0.84);
+  backdrop-filter: blur(10px);
+}
+
+.pdm-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(820px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(96, 165, 250, 0.34);
+  background: rgba(11, 14, 24, 0.98);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82), 0 0 36px rgba(37, 99, 235, 0.16);
+}
+
+.pdm-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.92));
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  flex-shrink: 0;
+}
+
+.pdm-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdm-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(10, 12, 22, 0.82);
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.pdm-close:hover {
+  background: rgba(239, 68, 68, 0.28);
+  color: #ffffff;
+}
+
+.pdm-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(96, 165, 250, 0.55) rgba(15, 23, 42, 0.4);
+}
+
+.pdm-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.pdm-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.pdm-scroll::-webkit-scrollbar-thumb {
+  background: rgba(96, 165, 250, 0.55);
+  border-radius: 999px;
+}
+
+.pdm-media {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  background: rgba(7, 9, 16, 0.96);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.pdm-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.pdm-body {
+  padding: 24px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pdm-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pdm-title {
+  margin: 0;
+  font-size: 1.48rem;
+  color: #f8fafc;
+}
+
+.pdm-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pdm-fact-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pdm-fact-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.pdm-fact-val {
+  font-size: 0.86rem;
+  color: #f1f5f9;
+  line-height: 1.35;
+}
+
+.pdm-challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pdm-info-box {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.pdm-info-box--accent {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(45, 212, 191, 0.08));
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+.pdm-info-title {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #93c5fd;
+}
+
+.pdm-info-text {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.pdm-summary {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+  line-height: 1.68;
+}
+
+.pdm-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pdm-section-label {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--blue-soft);
+}
+
+.pdm-highlights {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.pdm-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: rgba(9, 11, 20, 0.95);
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  flex-shrink: 0;
+}
+
+.pdm-footer-close {
+  margin-left: auto;
+}
+
+@media (max-width: 720px) {
+  .pdm-facts-grid,
+  .pdm-challenge-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .project-detail-modal { padding: 10px; }
+  .pdm-dialog { max-height: 92vh; }
+  .pdm-media { height: 175px; }
+  .pdm-body { padding: 18px; gap: 16px; }
+  .pdm-title { font-size: 1.22rem; }
+  .pdm-footer-close { margin-left: 0; }
 }
 
 .project-header-controls {

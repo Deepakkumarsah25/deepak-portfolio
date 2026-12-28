@@ -41,40 +41,15 @@
           </svg>
         </a>
 
-        <div class="resume-dropdown-wrap" id="resumeDropdownWrap">
-          <button type="button" class="btn-outline" id="resumeDropdownBtn" aria-expanded="false">
-            <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Download Resume</span>
-          </button>
-
-          <div class="resume-dropdown-menu is-hidden" id="resumeDropdownMenu">
-            <a
-              href="<%= (resumes && resumes.fullstack && resumes.fullstack.filePath) ? '/resume/download/fullstack' : '/resume#fullstack-resume' %>"
-              class="resume-option-link"
-            >
-              <div>
-                <strong>Full Stack Developer</strong>
-                <span><%= (resumes && resumes.fullstack && resumes.fullstack.filePath) ? 'Download PDF ↓' : 'View Online Resume →' %></span>
-              </div>
-              <span class="resume-ext-pill">PDF</span>
-            </a>
-
-            <a
-              href="<%= (resumes && resumes.app && resumes.app.filePath) ? '/resume/download/app' : '/resume#app-resume' %>"
-              class="resume-option-link"
-            >
-              <div>
-                <strong>App Developer</strong>
-                <span><%= (resumes && resumes.app && resumes.app.filePath) ? 'Download PDF ↓' : 'View Online Resume →' %></span>
-              </div>
-              <span class="resume-ext-pill">PDF</span>
-            </a>
-
-            <a href="/resume" class="resume-view-all-link">Open Resume Section →</a>
-          </div>
-        </div>
+        <a
+          href="<%= (resumes && resumes.fullstack && (resumes.fullstack.filePath || resumes.fullstack.fileUrl)) ? '/resume/download/fullstack' : ((resumes && resumes.app && (resumes.app.filePath || resumes.app.fileUrl)) ? '/resume/download/app' : '/resume') %>"
+          class="btn-outline"
+        >
+          <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Download Resume</span>
+        </a>
       </div>
 
       <div class="social-row">

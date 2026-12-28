@@ -1,0 +1,92 @@
+<!-- Project Details Case-Study Modal (Client Projects Detailed View) -->
+<div class="project-detail-modal is-hidden" id="projectDetailModal" role="dialog" aria-modal="true" aria-labelledby="pdmTitle" aria-hidden="true">
+  <div class="pdm-backdrop" id="pdmBackdrop"></div>
+  <div class="pdm-dialog">
+    <!-- Sticky Top Header -->
+    <header class="pdm-topbar">
+      <div class="pdm-topbar-left">
+        <span class="category-badge pdm-cat" id="pdmCategory"></span>
+        <span class="mono-chip" id="pdmYear">2026</span>
+      </div>
+      <button type="button" class="pdm-close" id="pdmClose" aria-label="Close project details">✕</button>
+    </header>
+
+    <!-- Scrollable Body -->
+    <div class="pdm-scroll" id="pdmScroll">
+      <div class="pdm-media">
+        <img src="" alt="" id="pdmThumb" />
+      </div>
+
+      <div class="pdm-body">
+        <div class="pdm-title-row">
+          <h3 class="pdm-title" id="pdmTitle"></h3>
+          <span class="stack-status-pill" id="pdmStatus">Client Project</span>
+        </div>
+
+        <!-- Quick Facts Grid -->
+        <div class="pdm-facts-grid">
+          <div class="pdm-fact-card">
+            <span class="pdm-fact-label">Client / Sector</span>
+            <strong class="pdm-fact-val" id="pdmClient">Client Production</strong>
+          </div>
+          <div class="pdm-fact-card">
+            <span class="pdm-fact-label">My Role</span>
+            <strong class="pdm-fact-val" id="pdmRole">Full Stack Developer</strong>
+          </div>
+          <div class="pdm-fact-card">
+            <span class="pdm-fact-label">Architecture</span>
+            <strong class="pdm-fact-val" id="pdmArch">Web App + Admin CMS</strong>
+          </div>
+        </div>
+
+        <!-- Executive Overview -->
+        <div class="pdm-section">
+          <h4 class="pdm-section-label">Project Overview</h4>
+          <p class="pdm-summary" id="pdmSummary"></p>
+        </div>
+
+        <!-- Challenge vs Solution -->
+        <div class="pdm-challenge-grid">
+          <div class="pdm-info-box">
+            <h4 class="pdm-info-title">Client Requirement</h4>
+            <p class="pdm-info-text" id="pdmChallenge"></p>
+          </div>
+          <div class="pdm-info-box pdm-info-box--accent">
+            <h4 class="pdm-info-title">Engineering Solution</h4>
+            <p class="pdm-info-text" id="pdmSolution"></p>
+          </div>
+        </div>
+
+        <!-- Key Features & Deliverables -->
+        <div class="pdm-section">
+          <h4 class="pdm-section-label">Key Deliverables &amp; Features</h4>
+          <ul class="pdm-highlights" id="pdmHighlights"></ul>
+        </div>
+
+        <!-- Deployment & Performance -->
+        <div class="pdm-section">
+          <h4 class="pdm-section-label">Deployment &amp; Reliability</h4>
+          <p class="pdm-summary" id="pdmDeployment"></p>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="pdm-section">
+          <h4 class="pdm-section-label">Technology Stack</h4>
+          <div class="stack-card-tags" id="pdmTags"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom Actions -->
+    <footer class="pdm-footer-actions">
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm is-hidden" id="pdmLiveBtn">
+        <span>Visit Live Website</span>
+        <svg viewBox="0 0 24 24" class="icon-xs" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="/contact" class="btn-outline btn-sm">Discuss Similar Project</a>
+      <button type="button" class="btn-outline btn-sm pdm-footer-close" id="pdmCloseBottom">Close</button>
+    </footer>
+  </div>
+</div>
